@@ -7,7 +7,7 @@
     <script src="https://tailwindcss.com"></script>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -22,11 +22,11 @@
     </script>
     <style>
         body {
-            background-color: #F7F7F5;
+            background-color: #F6F6F4;
             color: #111111;
         }
         .hairline {
-            border-color: rgba(17, 17, 17, 0.14);
+            border-color: rgba(17, 17, 17, 0.15);
         }
         .editorial-link {
             position: relative;
@@ -46,157 +46,179 @@
         .editorial-link:hover::after {
             width: 100%;
         }
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-ticker {
+            display: flex;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-ticker:hover {
+            animation-play-state: paused;
+        }
     </style>
 </head>
-<body class="antialiased selection:bg-[#111111] selection:text-[#F7F7F5]">
+<body class="antialiased pb-12 selection:bg-[#111111] selection:text-[#F6F6F4]">
 
-    <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
-    <header class="sticky top-0 z-50 bg-[#F7F7F5]/90 backdrop-blur-md border-b hairline">
-        <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-14 flex items-center justify-between text-xs font-mono tracking-wider uppercase">
-            <a href="#section-0" class="font-bold tracking-widest text-sm font-sans text-[#111111]">
-                MỘC DU NHIÊN
-            </a>
-            
-            <nav id="top-nav" class="hidden md:flex items-center gap-8"></nav>
+    <!-- HEADER KIỂU BLUEYARD (CÓ % CUỘN TRANG + MENU SỐ) -->
+    <header class="sticky top-0 z-50 bg-[#F6F6F4]/90 backdrop-blur-md border-b hairline">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-14 flex items-center justify-between text-xs font-mono tracking-wider">
+            <div class="flex items-center gap-6">
+                <span id="scroll-percent" class="text-neutral-500">000%</span>
+                <a href="#section-0" class="font-sans font-semibold tracking-widest uppercase text-sm text-[#111111]">
+                    MỘC DU NHIÊN
+                </a>
+            </div>
 
-            <div class="flex items-center gap-3">
-                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                <span id="section-indicator" class="text-neutral-600">00 / 00</span>
+            <nav id="top-nav" class="hidden lg:flex items-center gap-7 uppercase"></nav>
+
+            <div class="flex items-center gap-4 uppercase">
+                <a href="mailto:nguyenye742@gmail.com" class="hidden sm:inline hover:opacity-60 transition">Liên Hệ</a>
+                <button onclick="toggleMobileMenu()" class="lg:hidden px-2.5 py-1 border hairline uppercase">Menu</button>
             </div>
         </div>
+        <!-- Menu sổ xuống cho điện thoại -->
+        <div id="mobile-nav" class="hidden lg:hidden border-t hairline bg-[#F6F6F4] px-6 py-4 space-y-3 font-mono text-xs uppercase"></div>
     </header>
 
-    <!-- SECTION 00: GIỚI THIỆU CHÍNH -->
+    <!-- SECTION 00: HERO (GIỐNG BLUEYARD/#SECTION-0) -->
     <section id="section-0" class="section-watch max-w-[1440px] mx-auto px-6 md:px-12 pt-20 pb-24 md:pt-32 md:pb-36 border-b hairline">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
-            <div class="lg:col-span-9">
-                <p class="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-6">
-                    TRẠM 8 247 — KHO TRI THỨC MỞ
-                </p>
-                <h1 class="text-5xl md:text-7xl lg:text-[82px] font-normal tracking-tight leading-[1.04] mb-8">
-                    Tri thức mở,<br>hoặc bị bỏ lại phía sau?
-                </h1>
-                <p class="text-lg md:text-2xl text-neutral-600 max-w-2xl font-light leading-relaxed mb-10">
-                    Nơi sưu tầm hệ thống giáo trình chuẩn xác, đề thi kèm lời giải chi tiết và video bài giảng giúp bạn tự học hiệu quả mỗi ngày.
-                </p>
-                <div class="flex flex-wrap items-center gap-6">
-                    <a href="#sections-container" class="px-6 py-3.5 bg-[#111111] text-white text-sm font-medium hover:bg-neutral-800 transition">
-                        Khám phá kho tài liệu ↓
-                    </a>
-                    <div class="relative w-full sm:w-80">
-                        <input type="text" id="search-box" onkeyup="handleSearch()" placeholder="Tìm tên bài, môn học, giáo viên..." 
-                            class="w-full bg-transparent border-b border-neutral-400 focus:border-[#111111] py-2.5 pr-8 text-sm outline-none placeholder:text-neutral-400 transition">
-                        <span class="absolute right-2 top-2.5 text-sm font-mono text-neutral-400">⌕</span>
-                    </div>
+        <div class="max-w-5xl">
+            <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-[86px] font-normal tracking-tight leading-[1.03] mb-10">
+                Tri thức mở,<br>hay bị bỏ lại phía sau?
+            </h1>
+            <p class="text-lg md:text-2xl text-neutral-700 max-w-2xl font-light leading-relaxed mb-6">
+                Thế giới học tập đang thay đổi từng ngày, nhưng tài liệu chất lượng thường bị phân tán và khó tiếp cận.
+            </p>
+            <p class="text-lg md:text-2xl text-neutral-700 max-w-2xl font-light leading-relaxed mb-12">
+                Tại Mộc Du Nhiên — Trạm 8 247, chúng tôi tập trung vào hai giá trị cốt lõi: hệ thống giáo trình chuẩn xác và bài giảng trực quan giúp bạn tự học hiệu quả.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-8">
+                <a href="#sections-container" class="editorial-link font-mono text-xs uppercase tracking-widest font-medium pb-1 border-b border-black">
+                    Khám phá kho tài liệu ↓
+                </a>
+
+                <div class="relative w-full sm:w-80">
+                    <input type="text" id="search-box" onkeyup="handleSearch()" placeholder="Tìm kiếm nhanh đề thi, bài giảng..." 
+                        class="w-full bg-transparent border-b hairline focus:border-black py-2 pr-8 text-sm outline-none placeholder:text-neutral-400 transition">
+                    <span class="absolute right-1 top-2 font-mono text-xs text-neutral-400">⌕</span>
                 </div>
-            </div>
-            <div class="lg:col-span-3 lg:text-right font-mono text-xs text-neutral-500 space-y-2">
-                <p>• CẬP NHẬT HÀNG TUẦN</p>
-                <p>• MIỄN PHÍ 100%</p>
-                <p>• TÀI LIỆU CHÍNH THỐNG</p>
             </div>
         </div>
     </section>
 
-    <!-- KHU VỰC TỰ ĐỘNG HIỂN THỊ DANH MỤC TỪ RESOURCES.JSON -->
+    <!-- KHU VỰC TỰ ĐỘNG HIỂN THỊ TỪNG CHUYÊN MỤC TỪ RESOURCES.JSON -->
     <main id="sections-container">
         <div class="py-28 text-center font-mono text-xs uppercase tracking-widest text-neutral-400">
             Đang tải dữ liệu từ resources.json...
         </div>
     </main>
 
-    <!-- SECTION CUỐI: THÔNG TIN VỀ TRẠM -->
-    <section id="section-about" class="section-watch max-w-[1440px] mx-auto px-6 md:px-12 py-20 md:py-28">
+    <!-- SECTION CUỐI: WHO WE ARE / THÔNG TIN TRẠM -->
+    <section id="section-about" class="section-watch max-w-[1440px] mx-auto px-6 md:px-12 py-24 md:py-32">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div class="lg:col-span-4">
-                <span id="about-number" class="font-mono text-xs text-neutral-400 block mb-2">THÔNG TIN</span>
-                <h2 class="text-3xl md:text-4xl font-normal tracking-tight">Trạm 8 247</h2>
+            <div class="lg:col-span-5">
+                <span id="about-idx" class="font-mono text-xs text-neutral-400 block mb-3">04</span>
+                <h2 class="text-3xl md:text-5xl font-normal tracking-tight mb-6">Về Mộc Du Nhiên</h2>
             </div>
-            <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div>
-                    <p class="text-neutral-600 font-light leading-relaxed mb-6">
-                        Mộc Du Nhiên là không gian lưu trữ và chia sẻ nguồn tri thức giáo dục miễn phí, hỗ trợ học sinh tự học và tra cứu tài liệu nhanh chóng.
-                    </p>
-                    <a href="mailto:nguyenye742@gmail.com" class="editorial-link font-mono text-xs uppercase tracking-wider font-medium">
-                        Liên hệ hỗ trợ: nguyenye742@gmail.com ↗
-                    </a>
-                </div>
-                <div class="border-t hairline pt-4 font-mono text-xs space-y-3 text-neutral-600">
-                    <div class="flex justify-between py-1.5 border-b hairline">
-                        <span>TRẠNG THÁI HỆ THỐNG</span>
-                        <span class="text-[#111111] font-medium">TRỰC TUYẾN</span>
+            <div class="lg:col-span-7">
+                <p class="text-lg md:text-xl text-neutral-700 font-light leading-relaxed mb-10">
+                    Được xây dựng như một trạm lưu trữ tri thức mở, Mộc Du Nhiên — Trạm 8 247 chia sẻ miễn phí bộ đề ôn tập, chuyên đề phân dạng và video bài giảng cập nhật hàng tuần cho học sinh phổ thông.
+                </p>
+
+                <div class="border-t hairline font-mono text-xs">
+                    <div class="flex justify-between py-3.5 border-b hairline">
+                        <span class="text-neutral-500">NỀN TẢNG</span>
+                        <span>TRẠM 8 247 — GITHUB PAGES</span>
                     </div>
-                    <div class="flex justify-between py-1.5 border-b hairline">
-                        <span>NGUỒN TÀI LIỆU</span>
-                        <span class="text-[#111111] font-medium">SƯU TẦM & BIÊN SOẠN</span>
+                    <div class="flex justify-between py-3.5 border-b hairline">
+                        <span class="text-neutral-500">CHI PHÍ SỬ DỤNG</span>
+                        <span>MIỄN PHÍ 100%</span>
                     </div>
-                    <div class="flex justify-between py-1.5 border-b hairline">
-                        <span>CHI PHÍ TRUY CẬP</span>
-                        <span class="text-[#111111] font-medium">0 VNĐ</span>
+                    <div class="flex justify-between py-3.5 border-b hairline">
+                        <span class="text-neutral-500">HỖ TRỢ & BÁO LỖI LINK</span>
+                        <a href="mailto:nguyenye742@gmail.com" class="underline hover:opacity-60">NGUYENYE742@GMAIL.COM</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CHÂN TRANG (FOOTER) -->
-    <footer class="border-t hairline bg-[#EFEFEC] py-5 px-6 md:px-12 text-xs font-mono flex flex-col sm:flex-row justify-between items-center gap-4 text-neutral-500">
-        <div>© 2026 MỘC DU NHIÊN — TRẠM 8 247</div>
-        <a href="#section-0" class="hover:text-[#111111] transition">BACK TO TOP ↑</a>
-    </footer>
+    <!-- THANH LIVE TICKER & BỘ ĐẾM TRANG CỐ ĐỊNH DƯỚI ĐÁY (GIỐNG BLUEYARD) -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 bg-[#F6F6F4]/95 backdrop-blur-md border-t hairline h-10 flex items-center text-xs font-mono">
+        <!-- Bộ đếm Section -->
+        <div class="px-4 md:px-6 h-full flex items-center gap-3 border-r hairline shrink-0 bg-[#EFEFEC]">
+            <a href="#section-0" class="hover:opacity-60" title="Lên đầu trang">↑</a>
+            <span id="section-counter" class="font-medium">00 / 00</span>
+        </div>
 
-    <!-- XỬ LÝ DỮ LIỆU & HIỆU ỨNG -->
+        <!-- Nhãn LIVE -->
+        <div class="px-3 md:px-4 h-full flex items-center gap-2 border-r hairline shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span class="uppercase tracking-wider text-[11px]">live</span>
+        </div>
+
+        <!-- Dòng chữ chạy thông báo -->
+        <div class="overflow-hidden flex-1 h-full flex items-center">
+            <div class="animate-ticker gap-12 text-neutral-600">
+                <span>• Cập nhật mới: Đề Ôn Tập Cuối Học Kỳ 1 - Vật Lý 10 (Đề Số 1 & Số 2) kèm lời giải chi tiết</span>
+                <span>• Tài liệu Toán 11: Lý Thuyết & Phân Dạng Bài Tập HK1 (419 trang)</span>
+                <span>• Chuỗi Video Bài Giảng Vật Lý 10 & Toán 11 trên YouTube</span>
+                <span>• Cập nhật mới: Đề Ôn Tập Cuối Học Kỳ 1 - Vật Lý 10 (Đề Số 1 & Số 2) kèm lời giải chi tiết</span>
+                <span>• Tài liệu Toán 11: Lý Thuyết & Phân Dạng Bài Tập HK1 (419 trang)</span>
+            </div>
+        </div>
+    </div>
+
     <script>
         let allResources = [];
 
-        async function initApp() {
+        async function loadData() {
             try {
-                const response = await fetch('./resources.json?t=' + Date.now());
-                if (!response.ok) {
-                    throw new Error('Không thể tải file resources.json (Mã lỗi ' + response.status + ')');
-                }
-                allResources = await response.json();
-                renderContent('');
+                const res = await fetch('./resources.json?v=' + Date.now());
+                if (!res.ok) throw new Error('Không đọc được file resources.json');
+                allResources = await res.json();
+                renderSections('');
             } catch (err) {
                 document.getElementById('sections-container').innerHTML = `
                     <div class="max-w-[1440px] mx-auto px-6 md:px-12 py-24 text-center font-mono text-sm text-red-600 border-b hairline">
-                        LỖI KẾT NỐI DỮ LIỆU: ${err.message}<br>
-                        <span class="text-xs text-neutral-500 mt-2 block">Hãy kiểm tra lại file resources.json xem đã đúng chuẩn JSON chưa (không có dấu ngoặc kép bọc ngoài cùng).</span>
-                    </div>
-                `;
+                        LỖI TẢI DỮ LIỆU: ${err.message}. Hãy kiểm tra lại file resources.json.
+                    </div>`;
             }
         }
 
-        function createCard(item, index) {
+                function createCard(item) {
             const link = (item.link || '').trim();
             const hasLink = link !== '';
             const isVideo = link.includes('youtu') || (item.tagName && item.tagName.toLowerCase().includes('video'));
-            const itemIndex = String(index + 1).padStart(2, '0');
+            const badgeText = !hasLink ? 'Sắp ra mắt' : (isVideo ? 'Video' : 'Tài liệu');
 
             return `
-                <article class="p-8 border-r border-b hairline bg-[#F7F7F5] hover:bg-white transition-colors duration-300 flex flex-col justify-between min-h-[290px] group">
+                <article class="p-8 md:p-10 border-r border-b hairline bg-[#F6F6F4] hover:bg-white transition-colors duration-200 flex flex-col justify-between min-h-[270px] group">
                     <div>
-                        <div class="flex justify-between items-center font-mono text-xs text-neutral-400 mb-6">
-                            <span>NO. ${itemIndex}</span>
-                            <span class="px-2 py-0.5 border hairline text-neutral-600 uppercase">
-                                ${isVideo ? 'VIDEO' : 'TÀI LIỆU'}
+                        <div class="flex justify-between items-start gap-4 mb-6">
+                            <h3 class="text-xl font-medium tracking-tight leading-snug group-hover:translate-x-1 transition-transform duration-200">
+                                ${item.title || 'Chưa có tiêu đề'}
+                            </h3>
+                            <span class="shrink-0 font-mono text-[11px] uppercase px-2 py-0.5 border hairline ${!hasLink ? 'text-neutral-400' : 'text-neutral-700'}">
+                                ${badgeText}
                             </span>
                         </div>
-                        <h3 class="text-xl font-medium tracking-tight mb-3 group-hover:translate-x-1 transition-transform duration-300">
-                            ${item.title || 'Chưa có tiêu đề'}
-                        </h3>
                         <p class="text-sm text-neutral-600 font-light leading-relaxed mb-8">
                             ${item.desc || ''}
                         </p>
                     </div>
-                    <div class="pt-4 border-t hairline flex items-center justify-between">
+                    <div>
                         ${hasLink ? `
                             <a href="${link}" target="_blank" rel="noopener noreferrer" class="editorial-link font-mono text-xs uppercase tracking-wider font-medium text-[#111111]">
-                                ${isVideo ? 'Xem bài giảng' : 'Mở tài liệu'} <span class="ml-2">↗</span>
+                                ${isVideo ? 'Xem bài giảng' : 'Truy cập tài liệu'} <span class="ml-1.5">↗</span>
                             </a>
                         ` : `
                             <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">
-                                Đang cập nhật...
+                                Đang cập nhật link
                             </span>
                         `}
                     </div>
@@ -204,87 +226,93 @@
             `;
         }
 
-        function renderContent(keyword) {
+        function renderSections(keyword) {
             const q = keyword.toLowerCase().trim();
             const filtered = allResources.filter(item => {
-                const title = (item.title || '').toLowerCase();
-                const desc = (item.desc || '').toLowerCase();
-                const tag = (item.tagName || '').toLowerCase();
-                return title.includes(q) || desc.includes(q) || tag.includes(q);
+                return (item.title || '').toLowerCase().includes(q) ||
+                       (item.desc || '').toLowerCase().includes(q) ||
+                       (item.tagName || '').toLowerCase().includes(q);
             });
 
-            const categories = [...new Set(filtered.map(item => item.tagName || 'Tài liệu chung'))];
+            const categories = [...new Set(filtered.map(item => item.tagName || 'Tài liệu khác'))];
             const topNav = document.getElementById('top-nav');
+            const mobileNav = document.getElementById('mobile-nav');
             const container = document.getElementById('sections-container');
 
-            let navHTML = categories.map((cat, idx) => {
+            let navLinks = categories.map((cat, idx) => {
                 const num = String(idx + 1).padStart(2, '0');
-                return `<a href="#section-${idx + 1}" class="hover:opacity-60 transition"><span class="text-neutral-400 mr-1.5">${num}</span> ${cat}</a>`;
+                return `<a href="#section-${idx + 1}" class="hover:opacity-60 transition"><span class="text-neutral-400 mr-1.5">${num}</span>${cat}</a>`;
             }).join('');
 
             const aboutNum = String(categories.length + 1).padStart(2, '0');
-            navHTML += `<a href="#section-about" class="hover:opacity-60 transition"><span class="text-neutral-400 mr-1.5">${aboutNum}</span> Thông Tin</a>`;
-            topNav.innerHTML = navHTML;
-            document.getElementById('about-number').textContent = `${aboutNum} / VỀ CHÚNG TÔI`;
+            navLinks += `<a href="#section-about" class="hover:opacity-60 transition"><span class="text-neutral-400 mr-1.5">${aboutNum}</span>Thông Tin</a>`;
+
+            topNav.innerHTML = navLinks;
+            mobileNav.innerHTML = categories.map((cat, idx) => {
+                const num = String(idx + 1).padStart(2, '0');
+                return `<a href="#section-${idx + 1}" onclick="toggleMobileMenu()" class="block py-1"><span class="text-neutral-400 mr-2">${num}</span>${cat}</a>`;
+            }).join('');
+            document.getElementById('about-idx').textContent = aboutNum;
 
             if (categories.length === 0) {
                 container.innerHTML = `
                     <div class="max-w-[1440px] mx-auto px-6 md:px-12 py-24 text-center font-mono text-sm text-neutral-500 border-b hairline">
-                        Không tìm thấy tài liệu nào phù hợp với từ khóa "${keyword}".
-                    </div>
-                `;
-                updateScrollCounter();
+                        Không tìm thấy kết quả phù hợp với "${keyword}".
+                    </div>`;
+                updateScrollStatus();
                 return;
             }
 
             container.innerHTML = categories.map((cat, idx) => {
-                const secNum = String(idx + 1).padStart(2, '0');
-                const items = filtered.filter(item => (item.tagName || 'Tài liệu chung') === cat);
+                const num = String(idx + 1).padStart(2, '0');
+                const items = filtered.filter(item => (item.tagName || 'Tài liệu khác') === cat);
 
                 return `
                     <section id="section-${idx + 1}" class="section-watch max-w-[1440px] mx-auto px-6 md:px-12 py-20 md:py-28 border-b hairline">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
-                            <div class="lg:col-span-4">
-                                <span class="font-mono text-xs text-neutral-400 block mb-2">${secNum} / CHUYÊN MỤC</span>
-                                <h2 class="text-3xl md:text-4xl font-normal tracking-tight">${cat}</h2>
-                            </div>
-                            <div class="lg:col-span-8 flex items-end">
-                                <p class="text-base md:text-lg text-neutral-600 font-light">
-                                    Tổng hợp ${items.length} tài liệu và bài giảng thuộc chuyên mục ${cat}.
-                                </p>
-                            </div>
+                        <div class="mb-14 max-w-2xl">
+                            <span class="font-mono text-xs text-neutral-400 block mb-3">${num}</span>
+                            <h2 class="text-3xl md:text-5xl font-normal tracking-tight mb-4">${cat}</h2>
+                            <p class="text-base md:text-lg text-neutral-600 font-light">
+                                Danh mục gồm ${items.length} tài liệu và bài giảng được chọn lọc thuộc chủ đề ${cat}.
+                            </p>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l hairline">
-                            ${items.map((item, i) => createCard(item, i)).join('')}
+                            ${items.map(item => createCard(item)).join('')}
                         </div>
                     </section>
                 `;
             }).join('');
 
-            updateScrollCounter();
+            updateScrollStatus();
         }
 
         function handleSearch() {
-            const keyword = document.getElementById('search-box').value;
-            renderContent(keyword);
+            renderSections(document.getElementById('search-box').value);
         }
 
-        function updateScrollCounter() {
+        function toggleMobileMenu() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        }
+
+        function updateScrollStatus() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+            document.getElementById('scroll-percent').textContent = String(pct).padStart(3, '0') + '%';
+
             const sections = document.querySelectorAll('.section-watch');
             const total = String(Math.max(0, sections.length - 1)).padStart(2, '0');
             let current = '00';
-
             sections.forEach((sec, idx) => {
-                if (window.scrollY >= sec.offsetTop - 250) {
+                if (scrollTop >= sec.offsetTop - 250) {
                     current = String(idx).padStart(2, '0');
                 }
             });
-
-            document.getElementById('section-indicator').textContent = `${current} / ${total}`;
+            document.getElementById('section-counter').textContent = `${current} / ${total}`;
         }
 
-        window.addEventListener('scroll', updateScrollCounter);
-        initApp();
+        window.addEventListener('scroll', updateScrollStatus);
+        loadData();
     </script>
 </body>
 </html>
