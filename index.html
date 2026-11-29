@@ -1,318 +1,341 @@
 <!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mộc Du Nhiên — Trạm 8 247</title>
-    <script src="https://tailwindcss.com"></script>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
+    <title>MỘC DU NHIÊN - TRẠM TÁM 247 | Share tài liệu & Khóa học miễn phí</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
+        :root {
+            --primary-color: #2c5e3b;
+            --primary-hover: #1e4228;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #2b2d42;
+            --text-muted: #6c757d;
+            --border-color: #e9ecef;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --radius: 12px;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --border-color: #2d2d2d;
+            --shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
-            background-color: #F6F6F4;
-            color: #111111;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
         }
-        .hairline {
-            border-color: rgba(17, 17, 17, 0.15);
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky; top: 0; z-index: 1000;
         }
-        .editorial-link {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
+
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
         }
-        .editorial-link::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0%;
-            height: 1px;
-            background-color: #111111;
-            transition: width 0.25s ease;
+
+        .logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: var(--primary-color);
+            font-weight: 700; font-size: 1.25rem;
         }
-        .editorial-link:hover::after {
-            width: 100%;
+
+        .theme-toggle {
+            background: none; border: 1px solid var(--border-color);
+            color: var(--text-main); padding: 8px 12px; border-radius: 20px;
+            cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; gap: 6px;
         }
-        @keyframes marquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
+
+        .hero {
+            background: linear-gradient(135deg, #2c5e3b 0%, #1e4228 100%);
+            color: white; padding: 50px 20px; text-align: center;
         }
-        .animate-ticker {
-            display: flex;
-            width: max-content;
-            animation: marquee 28s linear infinite;
+
+        .hero h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 10px; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 25px; }
+
+        .search-box {
+            display: flex; max-width: 500px; margin: 0 auto;
+            background: white; border-radius: 30px; padding: 5px 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         }
-        .animate-ticker:hover {
-            animation-play-state: paused;
+
+        .search-box input {
+            border: none; outline: none; padding: 10px 15px;
+            flex: 1; font-size: 0.95rem; border-radius: 30px; color: #333;
+        }
+
+        .filter-container {
+            display: flex; justify-content: center; gap: 10px;
+            margin: 30px 0 10px 0; flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg); color: var(--text-main);
+            border: 1px solid var(--border-color); padding: 8px 18px;
+            border-radius: 20px; cursor: pointer; font-weight: 600;
+            font-size: 0.85rem; transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color); color: white; border-color: var(--primary-color);
+        }
+
+        .main-wrapper {
+            max-width: 1200px; margin: 20px auto 40px auto; padding: 0 20px;
+            display: grid; grid-template-columns: 2.8fr 1fr; gap: 30px;
+        }
+
+        .section-title {
+            font-size: 1.4rem; font-weight: 700; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px;
+            border-bottom: 2px solid var(--border-color); padding-bottom: 10px;
+        }
+
+        .resource-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg); border-radius: var(--radius);
+            box-shadow: var(--shadow); border: 1px solid var(--border-color);
+            overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+            display: flex; flex-direction: column;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card-tag {
+            background: #eef7ed; color: var(--primary-color);
+            font-size: 0.75rem; font-weight: 700; padding: 4px 10px;
+            border-radius: 20px; display: inline-block; margin-bottom: 10px; width: fit-content;
+        }
+
+        .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+        .card-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+        .card-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; flex: 1; }
+
+        .btn-download {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: var(--primary-color); color: white; text-decoration: none;
+            padding: 10px 15px; border-radius: 8px; font-weight: 600; font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .btn-download:hover { background: var(--primary-hover); }
+
+        .sidebar-widget {
+            background: var(--card-bg); padding: 20px; border-radius: var(--radius);
+            box-shadow: var(--shadow); border: 1px solid var(--border-color); margin-bottom: 25px;
+        }
+
+        .widget-title {
+            font-size: 1rem; font-weight: 700; margin-bottom: 15px;
+            color: var(--primary-color); display: flex; align-items: center; gap: 8px;
+        }
+
+        .notice-list { list-style: none; }
+        .notice-list li { font-size: 0.85rem; padding: 8px 0; border-bottom: 1px dashed var(--border-color); }
+
+        footer {
+            background: #181d19; color: #b0b7b1; padding: 30px 20px 20px 20px; margin-top: 50px;
+        }
+
+        .footer-container {
+            max-width: 1200px; margin: 0 auto; display: flex;
+            justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+
+        #backToTop {
+            position: fixed; bottom: 30px; right: 30px; background: var(--primary-color);
+            color: white; border: none; width: 40px; height: 40px; border-radius: 50%;
+            cursor: pointer; display: none; align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .main-wrapper { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.6rem; }
         }
     </style>
 </head>
-<body class="antialiased pb-12 selection:bg-[#111111] selection:text-[#F6F6F4]">
+<body>
 
-    <!-- HEADER KIỂU BLUEYARD (CÓ % CUỘN TRANG + MENU SỐ) -->
-    <header class="sticky top-0 z-50 bg-[#F6F6F4]/90 backdrop-blur-md border-b hairline">
-        <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-14 flex items-center justify-between text-xs font-mono tracking-wider">
-            <div class="flex items-center gap-6">
-                <span id="scroll-percent" class="text-neutral-500">000%</span>
-                <a href="#section-0" class="font-sans font-semibold tracking-widest uppercase text-sm text-[#111111]">
-                    MỘC DU NHIÊN
-                </a>
-            </div>
-
-            <nav id="top-nav" class="hidden lg:flex items-center gap-7 uppercase"></nav>
-
-            <div class="flex items-center gap-4 uppercase">
-                <a href="mailto:nguyenye742@gmail.com" class="hidden sm:inline hover:opacity-60 transition">Liên Hệ</a>
-                <button onclick="toggleMobileMenu()" class="lg:hidden px-2.5 py-1 border hairline uppercase">Menu</button>
-            </div>
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-seedling"></i>
+                <span>MỘC DU NHIÊN</span>
+            </a>
+            <button class="theme-toggle" id="themeToggleBtn">
+                <i class="fa-solid fa-moon"></i> <span>Giao diện tối</span>
+            </button>
         </div>
-        <!-- Menu sổ xuống cho điện thoại -->
-        <div id="mobile-nav" class="hidden lg:hidden border-t hairline bg-[#F6F6F4] px-6 py-4 space-y-3 font-mono text-xs uppercase"></div>
     </header>
 
-    <!-- SECTION 00: HERO (GIỐNG BLUEYARD/#SECTION-0) -->
-    <section id="section-0" class="section-watch max-w-[1440px] mx-auto px-6 md:px-12 pt-20 pb-24 md:pt-32 md:pb-36 border-b hairline">
-        <div class="max-w-5xl">
-            <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-[86px] font-normal tracking-tight leading-[1.03] mb-10">
-                Tri thức mở,<br>hay bị bỏ lại phía sau?
-            </h1>
-            <p class="text-lg md:text-2xl text-neutral-700 max-w-2xl font-light leading-relaxed mb-6">
-                Thế giới học tập đang thay đổi từng ngày, nhưng tài liệu chất lượng thường bị phân tán và khó tiếp cận.
-            </p>
-            <p class="text-lg md:text-2xl text-neutral-700 max-w-2xl font-light leading-relaxed mb-12">
-                Tại Mộc Du Nhiên — Trạm 8 247, chúng tôi tập trung vào hai giá trị cốt lõi: hệ thống giáo trình chuẩn xác và bài giảng trực quan giúp bạn tự học hiệu quả.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-8">
-                <a href="#sections-container" class="editorial-link font-mono text-xs uppercase tracking-widest font-medium pb-1 border-b border-black">
-                    Khám phá kho tài liệu ↓
-                </a>
-
-                <div class="relative w-full sm:w-80">
-                    <input type="text" id="search-box" onkeyup="handleSearch()" placeholder="Tìm kiếm nhanh đề thi, bài giảng..." 
-                        class="w-full bg-transparent border-b hairline focus:border-black py-2 pr-8 text-sm outline-none placeholder:text-neutral-400 transition">
-                    <span class="absolute right-1 top-2 font-mono text-xs text-neutral-400">⌕</span>
-                </div>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>MỘC DU NHIÊN - TRẠM TÁM 247</h1>
+            <p>Chia sẻ kho tài liệu phong phú, giáo trình chuẩn & các khóa học miễn phí</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Gõ từ khóa để tìm kiếm nhanh...">
             </div>
         </div>
     </section>
 
-    <!-- KHU VỰC TỰ ĐỘNG HIỂN THỊ TỪNG CHUYÊN MỤC TỪ RESOURCES.JSON -->
-    <main id="sections-container">
-        <div class="py-28 text-center font-mono text-xs uppercase tracking-widest text-neutral-400">
-            Đang tải dữ liệu từ resources.json...
-        </div>
-    </main>
-
-    <!-- SECTION CUỐI: WHO WE ARE / THÔNG TIN TRẠM -->
-    <section id="section-about" class="section-watch max-w-[1440px] mx-auto px-6 md:px-12 py-24 md:py-32">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div class="lg:col-span-5">
-                <span id="about-idx" class="font-mono text-xs text-neutral-400 block mb-3">04</span>
-                <h2 class="text-3xl md:text-5xl font-normal tracking-tight mb-6">Về Mộc Du Nhiên</h2>
-            </div>
-            <div class="lg:col-span-7">
-                <p class="text-lg md:text-xl text-neutral-700 font-light leading-relaxed mb-10">
-                    Được xây dựng như một trạm lưu trữ tri thức mở, Mộc Du Nhiên — Trạm 8 247 chia sẻ miễn phí bộ đề ôn tập, chuyên đề phân dạng và video bài giảng cập nhật hàng tuần cho học sinh phổ thông.
-                </p>
-
-                <div class="border-t hairline font-mono text-xs">
-                    <div class="flex justify-between py-3.5 border-b hairline">
-                        <span class="text-neutral-500">NỀN TẢNG</span>
-                        <span>TRẠM 8 247 — GITHUB PAGES</span>
-                    </div>
-                    <div class="flex justify-between py-3.5 border-b hairline">
-                        <span class="text-neutral-500">CHI PHÍ SỬ DỤNG</span>
-                        <span>MIỄN PHÍ 100%</span>
-                    </div>
-                    <div class="flex justify-between py-3.5 border-b hairline">
-                        <span class="text-neutral-500">HỖ TRỢ & BÁO LỖI LINK</span>
-                        <a href="mailto:nguyenye742@gmail.com" class="underline hover:opacity-60">NGUYENYE742@GMAIL.COM</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- THANH LIVE TICKER & BỘ ĐẾM TRANG CỐ ĐỊNH DƯỚI ĐÁY (GIỐNG BLUEYARD) -->
-    <div class="fixed bottom-0 left-0 right-0 z-50 bg-[#F6F6F4]/95 backdrop-blur-md border-t hairline h-10 flex items-center text-xs font-mono">
-        <!-- Bộ đếm Section -->
-        <div class="px-4 md:px-6 h-full flex items-center gap-3 border-r hairline shrink-0 bg-[#EFEFEC]">
-            <a href="#section-0" class="hover:opacity-60" title="Lên đầu trang">↑</a>
-            <span id="section-counter" class="font-medium">00 / 00</span>
-        </div>
-
-        <!-- Nhãn LIVE -->
-        <div class="px-3 md:px-4 h-full flex items-center gap-2 border-r hairline shrink-0">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-            <span class="uppercase tracking-wider text-[11px]">live</span>
-        </div>
-
-        <!-- Dòng chữ chạy thông báo -->
-        <div class="overflow-hidden flex-1 h-full flex items-center">
-            <div class="animate-ticker gap-12 text-neutral-600">
-                <span>• Cập nhật mới: Đề Ôn Tập Cuối Học Kỳ 1 - Vật Lý 10 (Đề Số 1 & Số 2) kèm lời giải chi tiết</span>
-                <span>• Tài liệu Toán 11: Lý Thuyết & Phân Dạng Bài Tập HK1 (419 trang)</span>
-                <span>• Chuỗi Video Bài Giảng Vật Lý 10 & Toán 11 trên YouTube</span>
-                <span>• Cập nhật mới: Đề Ôn Tập Cuối Học Kỳ 1 - Vật Lý 10 (Đề Số 1 & Số 2) kèm lời giải chi tiết</span>
-                <span>• Tài liệu Toán 11: Lý Thuyết & Phân Dạng Bài Tập HK1 (419 trang)</span>
-            </div>
-        </div>
+    <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">Tất Cả</button>
+        <button class="filter-btn" data-filter="ngoai-ngu">Ngoại Ngữ</button>
+        <button class="filter-btn" data-filter="khoa-hoc">Khóa Học</button>
+        <button class="filter-btn" data-filter="tin-hoc">Tin Học Văn Phòng</button>
+        <button class="filter-btn" data-filter="marketing">Marketing</button>
     </div>
 
+    <div class="main-wrapper">
+        <main>
+            <h2 class="section-title">
+                <i class="fa-solid fa-graduation-cap"></i> Danh Sách Tài Liệu
+            </h2>
+            <div class="resource-grid" id="resourceGrid">
+                <!-- Tự động đổ dữ liệu từ data.js -->
+            </div>
+        </main>
+
+        <aside>
+            <div class="sidebar-widget">
+                <h3 class="widget-title"><i class="fa-solid fa-bell"></i> Thông Báo Trạm 247</h3>
+                <ul class="notice-list">
+                    <li>📢 Tài liệu được chia sẻ hoàn toàn miễn phí.</li>
+                    <li>🔄 Nội dung mới cập nhật hàng tuần.</li>
+                    <li>📩 Liên hệ hỗ trợ nếu link tải gặp sự cố.</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-widget">
+                <h3 class="widget-title"><i class="fa-solid fa-heart"></i> Về Mộc Du Nhiên</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">
+                    Nơi sưu tầm và chia sẻ nguồn tri thức chất lượng giúp bạn tự học mỗi ngày.
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h3 style="color: white; margin-bottom: 5px;">MỘC DU NHIÊN - TRẠM TÁM 247</h3>
+                <p style="font-size: 0.8rem;">Chia sẻ tri thức & tài liệu học tập chính thống.</p>
+            </div>
+            <div>
+                <p style="font-size: 0.8rem;"><i class="fa-solid fa-envelope"></i> Email: nguyenye742@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- Nối file dữ liệu data.js -->
+    <script src="data.js"></script>
+
     <script>
-        let allResources = [];
-
-        async function loadData() {
-            try {
-                const res = await fetch('./resources.json?v=' + Date.now());
-                if (!res.ok) throw new Error('Không đọc được file resources.json');
-                allResources = await res.json();
-                renderSections('');
-            } catch (err) {
-                document.getElementById('sections-container').innerHTML = `
-                    <div class="max-w-[1440px] mx-auto px-6 md:px-12 py-24 text-center font-mono text-sm text-red-600 border-b hairline">
-                        LỖI TẢI DỮ LIỆU: ${err.message}. Hãy kiểm tra lại file resources.json.
-                    </div>`;
-            }
-        }
-
-                function createCard(item) {
-            const link = (item.link || '').trim();
-            const hasLink = link !== '';
-            const isVideo = link.includes('youtu') || (item.tagName && item.tagName.toLowerCase().includes('video'));
-            const badgeText = !hasLink ? 'Sắp ra mắt' : (isVideo ? 'Video' : 'Tài liệu');
-
-            return `
-                <article class="p-8 md:p-10 border-r border-b hairline bg-[#F6F6F4] hover:bg-white transition-colors duration-200 flex flex-col justify-between min-h-[270px] group">
-                    <div>
-                        <div class="flex justify-between items-start gap-4 mb-6">
-                            <h3 class="text-xl font-medium tracking-tight leading-snug group-hover:translate-x-1 transition-transform duration-200">
-                                ${item.title || 'Chưa có tiêu đề'}
-                            </h3>
-                            <span class="shrink-0 font-mono text-[11px] uppercase px-2 py-0.5 border hairline ${!hasLink ? 'text-neutral-400' : 'text-neutral-700'}">
-                                ${badgeText}
-                            </span>
-                        </div>
-                        <p class="text-sm text-neutral-600 font-light leading-relaxed mb-8">
-                            ${item.desc || ''}
-                        </p>
-                    </div>
-                    <div>
-                        ${hasLink ? `
-                            <a href="${link}" target="_blank" rel="noopener noreferrer" class="editorial-link font-mono text-xs uppercase tracking-wider font-medium text-[#111111]">
-                                ${isVideo ? 'Xem bài giảng' : 'Truy cập tài liệu'} <span class="ml-1.5">↗</span>
+        const grid = document.getElementById('resourceGrid');
+        
+        function renderCards() {
+            if (typeof resourcesData === 'undefined') return;
+            grid.innerHTML = '';
+            resourcesData.forEach(item => {
+                const cardHTML = `
+                    <div class="card" data-category="${item.category}">
+                        <div class="card-body">
+                            <span class="card-tag">${item.tagName}</span>
+                            <h3 class="card-title">${item.title}</h3>
+                            <p class="card-desc">${item.desc}</p>
+                            <a href="${item.link}" target="_blank" class="btn-download">
+                                <i class="fa-solid fa-download"></i> Xem & Tải Về
                             </a>
-                        ` : `
-                            <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">
-                                Đang cập nhật link
-                            </span>
-                        `}
+                        </div>
                     </div>
-                </article>
-            `;
-        }
-
-        function renderSections(keyword) {
-            const q = keyword.toLowerCase().trim();
-            const filtered = allResources.filter(item => {
-                return (item.title || '').toLowerCase().includes(q) ||
-                       (item.desc || '').toLowerCase().includes(q) ||
-                       (item.tagName || '').toLowerCase().includes(q);
-            });
-
-            const categories = [...new Set(filtered.map(item => item.tagName || 'Tài liệu khác'))];
-            const topNav = document.getElementById('top-nav');
-            const mobileNav = document.getElementById('mobile-nav');
-            const container = document.getElementById('sections-container');
-
-            let navLinks = categories.map((cat, idx) => {
-                const num = String(idx + 1).padStart(2, '0');
-                return `<a href="#section-${idx + 1}" class="hover:opacity-60 transition"><span class="text-neutral-400 mr-1.5">${num}</span>${cat}</a>`;
-            }).join('');
-
-            const aboutNum = String(categories.length + 1).padStart(2, '0');
-            navLinks += `<a href="#section-about" class="hover:opacity-60 transition"><span class="text-neutral-400 mr-1.5">${aboutNum}</span>Thông Tin</a>`;
-
-            topNav.innerHTML = navLinks;
-            mobileNav.innerHTML = categories.map((cat, idx) => {
-                const num = String(idx + 1).padStart(2, '0');
-                return `<a href="#section-${idx + 1}" onclick="toggleMobileMenu()" class="block py-1"><span class="text-neutral-400 mr-2">${num}</span>${cat}</a>`;
-            }).join('');
-            document.getElementById('about-idx').textContent = aboutNum;
-
-            if (categories.length === 0) {
-                container.innerHTML = `
-                    <div class="max-w-[1440px] mx-auto px-6 md:px-12 py-24 text-center font-mono text-sm text-neutral-500 border-b hairline">
-                        Không tìm thấy kết quả phù hợp với "${keyword}".
-                    </div>`;
-                updateScrollStatus();
-                return;
-            }
-
-            container.innerHTML = categories.map((cat, idx) => {
-                const num = String(idx + 1).padStart(2, '0');
-                const items = filtered.filter(item => (item.tagName || 'Tài liệu khác') === cat);
-
-                return `
-                    <section id="section-${idx + 1}" class="section-watch max-w-[1440px] mx-auto px-6 md:px-12 py-20 md:py-28 border-b hairline">
-                        <div class="mb-14 max-w-2xl">
-                            <span class="font-mono text-xs text-neutral-400 block mb-3">${num}</span>
-                            <h2 class="text-3xl md:text-5xl font-normal tracking-tight mb-4">${cat}</h2>
-                            <p class="text-base md:text-lg text-neutral-600 font-light">
-                                Danh mục gồm ${items.length} tài liệu và bài giảng được chọn lọc thuộc chủ đề ${cat}.
-                            </p>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l hairline">
-                            ${items.map(item => createCard(item)).join('')}
-                        </div>
-                    </section>
                 `;
-            }).join('');
-
-            updateScrollStatus();
+                grid.insertAdjacentHTML('beforeend', cardHTML);
+            });
         }
 
-        function handleSearch() {
-            renderSections(document.getElementById('search-box').value);
-        }
+        renderCards();
 
-        function toggleMobileMenu() {
-            document.getElementById('mobile-nav').classList.toggle('hidden');
-        }
-
-        function updateScrollStatus() {
-            const scrollTop = window.scrollY;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
-            document.getElementById('scroll-percent').textContent = String(pct).padStart(3, '0') + '%';
-
-            const sections = document.querySelectorAll('.section-watch');
-            const total = String(Math.max(0, sections.length - 1)).padStart(2, '0');
-            let current = '00';
-            sections.forEach((sec, idx) => {
-                if (scrollTop >= sec.offsetTop - 250) {
-                    current = String(idx).padStart(2, '0');
+        // 1. Tìm kiếm
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('keyup', function(e) {
+            const term = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const title = card.querySelector('.card-title').textContent.toLowerCase();
+                const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+                if (title.includes(term) || desc.includes(term)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
                 }
             });
-            document.getElementById('section-counter').textContent = `${current} / ${total}`;
-        }
+        });
 
-        window.addEventListener('scroll', updateScrollStatus);
-        loadData();
+        // 2. Lọc danh mục
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                const cards = document.querySelectorAll('.card');
+
+                cards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Chế độ tối
+        const themeBtn = document.getElementById('themeToggleBtn');
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            themeBtn.innerHTML = isDark ? 
+                '<i class="fa-solid fa-sun"></i> <span>Giao diện sáng</span>' : 
+                '<i class="fa-solid fa-moon"></i> <span>Giao diện tối</span>';
+        });
+
+        // 4. Back to top
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.style.display = 'flex';
+            } else {
+                backToTopBtn.style.display = 'none';
+            }
+        });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
     </script>
 </body>
 </html>
