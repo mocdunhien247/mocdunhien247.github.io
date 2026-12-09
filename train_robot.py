@@ -10,11 +10,13 @@ from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.callbacks import EvalCallback
 
 # 1. Tải mô hình 3D robot hình người chính thức của Google DeepMind
+REPO_URL = "https://github.com" + "google-deepmind/mujoco_menagerie.git"
+
 if not os.path.exists("mujoco_menagerie"):
     print("Đang tải mô hình 3D robot hình người...")
     subprocess.run([
         "git", "clone", "--depth", "1", 
-        "https://github.com"
+        REPO_URL
     ], check=True)
 
 # Dùng mẫu Unitree H1 (màu xám bạc, khớp cơ khí giống hệt ảnh mẫu)
