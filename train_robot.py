@@ -1,0 +1,112 @@
+import os
+import subprocess
+import gymnasium as gym
+from gymnasium import spaces
+import mujoco
+import numpy as np
+import imageio
+from stable_baselines3 import PPO
+from stable_baselines3.common.env_util import make_vec_env
+from stable_baselines3.common.callbacks import EvalCallback
+
+# 1. Tải mô hình 3D robot hình người chính thức của Google DeepMind
+if not os.path.exists("mujoco_menagerie"):
+    print("Đang tải mô hình 3D robot hình người...")
+    subprocess.run([
+        "git", "clone", "--depth", "1", 
+        "https://github.com"
+    ], check=True)
+
+# Dùng mẫu Unitree H1 (màu xám bạc, khớp cơ khí giống hệt ảnh mẫu)
+ROBOT_XML_PATH = "mujoco_menagerie/unitree_h1/scene.xml"
+
+# 2. Thiết lập môi trường học tăng cường
+class Humanoid3DEnv(gym.Env):
+    def __init__(self, xml_path=ROBOT_XML_PATH):
+        super().__init__()
+        self.model = mujoco.MjModel.from_xml_path(xml_path)
+        self.data = mujoco.MjData(self.model)
+        
+        self.action_space = spaces.Box(low=-1.0, high=1.0, shape=(self.model.nu,), dtype=np.float32)
+        obs_dim = self.model.nq + self.model.nv
+        self.observation_space = spaces.Box(low=-np.inf, high=np.inf, shape=(obs_dim,), dtype=np.float32)
+        self.max_steps = 1000
+        self.current_step = 0
+
+    def _get_obs(self):
+        return np.concatenate([self.data.qpos, self.data.qvel]).astype(np.float32)
+
+    def reset(self, seed=None, options=None):
+        super().reset(seed=seed)
+        mujoco.mj_resetData(self.model, self.data)
+        if self.model.nkey > 0:
+            mujoco.mj_resetDataKeyframe(self.model, self.data, 0)
+        mujoco.mj_forward(self.model, self.data)
+        self.current_step = 0
+        return self._get_obs(), {}
+
+    def step(self, action):
+        ctrl_range = self.model.actuator_ctrlrange
+        scaled_action = ctrl_range[:, 0] + (action + 1.0) * 0.5 * (ctrl_range[:, 1] - ctrl_range[:, 0])
+        self.data.ctrl[:] = scaled_action
+        
+        for _ in range(5):
+            mujoco.mj_step(self.model, self.data)
+        self.current_step += 1
+        
+        torso_z = self.data.qpos[2]
+        forward_vel = self.data.qvel[0]
+        
+        # Thưởng khi giữ được thăng bằng đứng thẳng và bước tới trước
+        reward = 2.0 + 1.5 * forward_vel - 0.01 * np.sum(np.square(action))
+        
+        terminated = bool(torso_z < 0.75)
+        truncated = bool(self.current_step >= self.max_steps)
+        return self._get_obs(), reward, terminated, truncated, {}
+
+if __name__ == "__main__":
+    train_env = make_vec_env(Humanoid3DEnv, n_envs=4)
+    eval_env = Humanoid3DEnv()
+
+    eval_callback = EvalCallback(
+        eval_env,
+        best_model_save_path="./best_robot/",
+        log_path="./logs/",
+        eval_freq=10000,
+        deterministic=True,
+        render=False
+    )
+
+    model = PPO("MlpPolicy", train_env, device="cpu", verbose=1, learning_rate=3e-4, batch_size=256)
+    print("Bắt đầu huấn luyện robot hình người 3D...")
+    model.learn(total_timesteps=300000, callback=eval_callback)
+
+    # 3. Quay video thành quả
+    print("Đang quay video thành quả...")
+    best_model = PPO.load("./best_robot/best_model")
+    test_env = Humanoid3DEnv()
+    
+    renderer = mujoco.Renderer(test_env.model, height=720, width=960)
+    camera = mujoco.MjvCamera()
+    camera.distance = 2.8
+    camera.azimuth = 135
+    camera.elevation = -20
+
+    frames = []
+    fps = 30
+    obs, _ = test_env.reset()
+
+    for _ in range(8 * fps):
+        action, _ = best_model.predict(obs, deterministic=True)
+        obs, reward, terminated, truncated, _ = test_env.step(action)
+        
+        camera.lookat[:] = test_env.data.qpos[:3]
+        renderer.update_scene(test_env.data, camera=camera)
+        frames.append(renderer.render())
+        
+        if terminated or truncated:
+            obs, _ = test_env.reset()
+
+    renderer.close()
+    imageio.mimsave("robot_walk.mp4", frames, fps=fps)
+    print("Hoàn tất! Đã lưu video robot_walk.mp4")
