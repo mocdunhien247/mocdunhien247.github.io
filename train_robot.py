@@ -1,4 +1,6 @@
 import os
+os.environ["MUJOCO_GL"] = "egl"
+
 import subprocess
 import gymnasium as gym
 from gymnasium import spaces
@@ -10,7 +12,7 @@ from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.callbacks import EvalCallback
 
 # 1. Tải mô hình 3D robot hình người chính thức của Google DeepMind
-REPO_URL = "https://github.com" + "google-deepmind/mujoco_menagerie.git"
+REPO_URL = "https://github.com" + "/google-deepmind/mujoco_menagerie.git"
 
 if not os.path.exists("mujoco_menagerie"):
     print("Đang tải mô hình 3D robot hình người...")
