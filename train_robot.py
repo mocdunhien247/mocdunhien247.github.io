@@ -27,7 +27,7 @@ ROBOT_XML_PATH = "mujoco_menagerie/unitree_h1/scene.xml"
 
 # 2. Thiết lập môi trường học tăng cường
 class Humanoid3DEnv(gym.Env):
-    def __init__(self, xml_path=ROBOT_XML_PATH):
+        def __init__(self, xml_path=ROBOT_XML_PATH):
         super().__init__()
         self.model = mujoco.MjModel.from_xml_path(xml_path)
         self.data = mujoco.MjData(self.model)
@@ -51,9 +51,9 @@ class Humanoid3DEnv(gym.Env):
         return self._get_obs(), {}
 
         def step(self, action):
-            ctrl_range = self.model.actuator_ctrlrange
-            scaled_action = ctrl_range[:, 0] + (action + 1.0) * 0.5 * (ctrl_range[:, 1] - ctrl_range[:, 0])
-            self.data.ctrl[:] = scaled_action
+        ctrl_range = self.model.actuator_ctrlrange
+        scaled_action = ctrl_range[:, 0] + (action + 1.0) * 0.5 * (ctrl_range[:, 1] - ctrl_range[:, 0])
+        self.data.ctrl[:] = scaled_action
         
         for _ in range(5):
             mujoco.mj_step(self.model, self.data)
@@ -70,7 +70,7 @@ class Humanoid3DEnv(gym.Env):
         
         # 1. Thưởng sống sót & giữ thẳng lưng
         alive_bonus = 2.0 - 5.0 * tilt
-        # 2. Thưởng chạy nhanh tới trước (tăng giới hạn lên 2.5 m/s)
+        # 2. Thưởng chạy nhanh tới trước
         forward_reward = 2.2 * np.clip(forward_vel, -0.5, 2.5)
         # 3. Phạt đi lệch sang ngang và phạt dùng lực giật cục
         side_penalty = 0.5 * abs(side_vel)
@@ -82,6 +82,7 @@ class Humanoid3DEnv(gym.Env):
         terminated = bool(torso_z < 0.80 or tilt > 0.35)
         truncated = bool(self.current_step >= self.max_steps)
         return self._get_obs(), reward, terminated, truncated, {}
+
         
         
 if __name__ == "__main__":
