@@ -90,7 +90,7 @@ if __name__ == "__main__":
     best_model = PPO.load("./best_robot/best_model")
     test_env = Humanoid3DEnv()
     
-    renderer = mujoco.Renderer(test_env.model, height=720, width=960)
+    renderer = mujoco.Renderer(test_env.model, height=480, width=640)
     camera = mujoco.MjvCamera()
     camera.distance = 2.8
     camera.azimuth = 135
