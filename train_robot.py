@@ -51,9 +51,9 @@ class Humanoid3DEnv(gym.Env):
         return self._get_obs(), {}
 
         def step(self, action):
-        ctrl_range = self.model.actuator_ctrlrange
-        scaled_action = ctrl_range[:, 0] + (action + 1.0) * 0.5 * (ctrl_range[:, 1] - ctrl_range[:, 0])
-        self.data.ctrl[:] = scaled_action
+            ctrl_range = self.model.actuator_ctrlrange
+            scaled_action = ctrl_range[:, 0] + (action + 1.0) * 0.5 * (ctrl_range[:, 1] - ctrl_range[:, 0])
+            self.data.ctrl[:] = scaled_action
         
         for _ in range(5):
             mujoco.mj_step(self.model, self.data)
