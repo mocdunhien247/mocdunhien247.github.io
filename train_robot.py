@@ -66,14 +66,14 @@ class Humanoid3DEnv(gym.Env):
         side_vel = self.data.qvel[1]
         ang_vel = self.data.qvel[3:6]
 
-        # Độ nghiêng thân và độ lệch khớp so với tư thế đứng chuẩn
-        tilt = qx**2 + qy**2
+        # Độ nghiêng thân (phạt gấp đôi khi chúi đầu về trước qy)
+        tilt = qx**2 + 2.0 * (qy**2)
         joint_deviation = np.sum(np.square(self.data.qpos[7:] - self.model.qpos0[7:]))
 
-        # 1. Thưởng sống sót & giữ thẳng lưng
-        alive_bonus = 3.0 - 8.0 * tilt
-        # 2. Thưởng bước đi ổn định
-        forward_reward = 2.0 * np.clip(forward_vel, -0.3, 1.2)
+        # 1. Giảm điểm đứng im để robot chịu khó bước chân ngay từ đầu
+        alive_bonus = 1.5 - 8.0 * tilt
+        # 2. Tăng thưởng khi bước tiến tới trước
+        forward_reward = 3.0 * np.clip(forward_vel, -0.3, 1.5)
         # 3. Các khoản phạt giúp dáng đi đẹp và tự nhiên
         side_penalty = 0.8 * abs(side_vel)
         ang_vel_penalty = 0.05 * np.sum(np.square(ang_vel))
