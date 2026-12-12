@@ -10,6 +10,7 @@ import imageio
 from stable_baselines3 import PPO
 from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.callbacks import EvalCallback
+from stable_baselines3.common.vec_env import SubprocVecEnv
 
 # 1. Tải mô hình 3D robot hình người chính thức của Google DeepMind
 REPO_URL = "https://github.com" + "/google-deepmind/mujoco_menagerie.git"
@@ -49,7 +50,7 @@ class Humanoid3DEnv(gym.Env):
         self.current_step = 0
         return self._get_obs(), {}
 
-    def step(self, action):
+        def step(self, action):
         ctrl_range = self.model.actuator_ctrlrange
         scaled_action = ctrl_range[:, 0] + (action + 1.0) * 0.5 * (ctrl_range[:, 1] - ctrl_range[:, 0])
         self.data.ctrl[:] = scaled_action
@@ -58,18 +59,33 @@ class Humanoid3DEnv(gym.Env):
             mujoco.mj_step(self.model, self.data)
         self.current_step += 1
         
+        # Lấy thông số vị trí và vận tốc
         torso_z = self.data.qpos[2]
+        qw, qx, qy, qz = self.data.qpos[3:7]
         forward_vel = self.data.qvel[0]
+        side_vel = self.data.qvel[1]
         
-        # Thưởng khi giữ được thăng bằng đứng thẳng và bước tới trước
-        reward = 2.0 + 1.5 * forward_vel - 0.01 * np.sum(np.square(action))
+        # Tính độ nghiêng của thân (càng gần 0 thì thân càng thẳng đứng)
+        tilt = qx**2 + qy**2
         
-        terminated = bool(torso_z < 0.75)
+        # 1. Thưởng sống sót & giữ thẳng lưng
+        alive_bonus = 2.0 - 5.0 * tilt
+        # 2. Thưởng chạy nhanh tới trước (tăng giới hạn lên 2.5 m/s)
+        forward_reward = 2.2 * np.clip(forward_vel, -0.5, 2.5)
+        # 3. Phạt đi lệch sang ngang và phạt dùng lực giật cục
+        side_penalty = 0.5 * abs(side_vel)
+        ctrl_penalty = 0.005 * np.sum(np.square(action))
+        
+        reward = alive_bonus + forward_reward - side_penalty - ctrl_penalty
+        
+        # Dừng sớm nếu robot cúi gập người quá sâu hoặc ngã
+        terminated = bool(torso_z < 0.80 or tilt > 0.35)
         truncated = bool(self.current_step >= self.max_steps)
         return self._get_obs(), reward, terminated, truncated, {}
-
+        
+        
 if __name__ == "__main__":
-    train_env = make_vec_env(Humanoid3DEnv, n_envs=4)
+    train_env = make_vec_env(Humanoid3DEnv, n_envs=4, vec_env_cls=SubprocVecEnv)
     eval_env = Humanoid3DEnv()
 
     eval_callback = EvalCallback(
@@ -83,7 +99,7 @@ if __name__ == "__main__":
 
     model = PPO("MlpPolicy", train_env, device="cpu", verbose=1, learning_rate=3e-4, batch_size=256)
     print("Bắt đầu huấn luyện robot hình người 3D...")
-    model.learn(total_timesteps=300000, callback=eval_callback)
+    model.learn(total_timesteps=600000, callback=eval_callback)
 
     # 3. Quay video thành quả
     print("Đang quay video thành quả...")
