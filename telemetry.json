@@ -1,0 +1,8 @@
+{
+  "generation": 1,
+  "total_steps": 1000000,
+  "max_speed_ms": 1.92,
+  "max_distance_m": 1.29,
+  "best_reward": 590.89,
+  "updated_at": "2026-12-12 10:50:12 UTC"
+}
