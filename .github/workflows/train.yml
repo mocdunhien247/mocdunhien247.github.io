@@ -11,40 +11,33 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Tải mã nguồn về máy chủ
+      - name: Tải mã nguồn & ký ức thế hệ trước
         uses: actions/checkout@v4
 
       - name: Cài đặt Python 3.10
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
+          cache: 'pip'
 
-      - name: Cài đặt thư viện đồ họa không màn hình (EGL / OSMesa)
+      - name: Cài đặt thư viện đồ họa không màn hình
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgl1-mesa-glx libegl1-mesa libgles2-mesa libosmesa6-dev patchelf
+          sudo apt-get install -y libgl1 libglx-mesa0 libegl1 libegl-mesa0 libgles2 libosmesa6-dev patchelf
 
       - name: Cài đặt các gói thư viện Python
         run: |
           pip install --upgrade pip
-          pip install gymnasium mujoco numpy imageio imageio-ffmpeg stable-baselines3 torch
+          pip install gymnasium mujoco numpy pillow imageio imageio-ffmpeg stable-baselines3 torch
 
-      - name: Chạy huấn luyện và quay video
+      - name: Huấn luyện tiến hóa & Quay video HUD
         run: |
           python train_robot.py
 
-      - name: Lưu trữ kết quả vào Artifacts (tùy chọn tải về)
-        uses: actions/upload-artifact@v4
-        with:
-          name: robot-walk-result
-          path: |
-            robot_walk.mp4
-            best_robot/
-
-      - name: Tự động đăng video lên trang web
+      - name: Tự động cập nhật Video, Telemetry & Bộ não AI lên Web
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f robot_walk.mp4
-          git commit -m "Cập nhật video huấn luyện robot mới nhất" || exit 0
+          git add -f robot_walk.mp4 telemetry.json best_robot/
+          git commit -m "Tiến hóa Robot lên thế hệ mới nhất" || exit 0
           git push
