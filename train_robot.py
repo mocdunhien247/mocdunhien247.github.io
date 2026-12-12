@@ -18,20 +18,20 @@ REPO_URL = "https://github.com" + "/google-deepmind/mujoco_menagerie.git"
 if not os.path.exists("mujoco_menagerie"):
     print("Đang tải mô hình 3D robot hình người...")
     subprocess.run([
-        "git", "clone", "--depth", "1", 
+        "git", "clone", "--depth", "1",
         REPO_URL
     ], check=True)
 
-# Dùng mẫu Unitree H1 (màu xám bạc, khớp cơ khí giống hệt ảnh mẫu)
+# Dùng mẫu Unitree H1
 ROBOT_XML_PATH = "mujoco_menagerie/unitree_h1/scene.xml"
 
 # 2. Thiết lập môi trường học tăng cường
 class Humanoid3DEnv(gym.Env):
-        def __init__(self, xml_path=ROBOT_XML_PATH):
+    def __init__(self, xml_path=ROBOT_XML_PATH):
         super().__init__()
         self.model = mujoco.MjModel.from_xml_path(xml_path)
         self.data = mujoco.MjData(self.model)
-        
+
         self.action_space = spaces.Box(low=-1.0, high=1.0, shape=(self.model.nu,), dtype=np.float32)
         obs_dim = self.model.nq + self.model.nv
         self.observation_space = spaces.Box(low=-np.inf, high=np.inf, shape=(obs_dim,), dtype=np.float32)
@@ -50,24 +50,24 @@ class Humanoid3DEnv(gym.Env):
         self.current_step = 0
         return self._get_obs(), {}
 
-        def step(self, action):
+    def step(self, action):
         ctrl_range = self.model.actuator_ctrlrange
         scaled_action = ctrl_range[:, 0] + (action + 1.0) * 0.5 * (ctrl_range[:, 1] - ctrl_range[:, 0])
         self.data.ctrl[:] = scaled_action
-        
+
         for _ in range(5):
             mujoco.mj_step(self.model, self.data)
         self.current_step += 1
-        
+
         # Lấy thông số vị trí và vận tốc
         torso_z = self.data.qpos[2]
         qw, qx, qy, qz = self.data.qpos[3:7]
         forward_vel = self.data.qvel[0]
         side_vel = self.data.qvel[1]
-        
+
         # Tính độ nghiêng của thân (càng gần 0 thì thân càng thẳng đứng)
         tilt = qx**2 + qy**2
-        
+
         # 1. Thưởng sống sót & giữ thẳng lưng
         alive_bonus = 2.0 - 5.0 * tilt
         # 2. Thưởng chạy nhanh tới trước
@@ -75,16 +75,14 @@ class Humanoid3DEnv(gym.Env):
         # 3. Phạt đi lệch sang ngang và phạt dùng lực giật cục
         side_penalty = 0.5 * abs(side_vel)
         ctrl_penalty = 0.005 * np.sum(np.square(action))
-        
+
         reward = alive_bonus + forward_reward - side_penalty - ctrl_penalty
-        
+
         # Dừng sớm nếu robot cúi gập người quá sâu hoặc ngã
         terminated = bool(torso_z < 0.80 or tilt > 0.35)
         truncated = bool(self.current_step >= self.max_steps)
         return self._get_obs(), reward, terminated, truncated, {}
 
-        
-        
 if __name__ == "__main__":
     train_env = make_vec_env(Humanoid3DEnv, n_envs=4, vec_env_cls=SubprocVecEnv)
     eval_env = Humanoid3DEnv()
@@ -106,7 +104,7 @@ if __name__ == "__main__":
     print("Đang quay video thành quả...")
     best_model = PPO.load("./best_robot/best_model")
     test_env = Humanoid3DEnv()
-    
+
     renderer = mujoco.Renderer(test_env.model, height=480, width=640)
     camera = mujoco.MjvCamera()
     camera.distance = 2.8
@@ -120,11 +118,11 @@ if __name__ == "__main__":
     for _ in range(8 * fps):
         action, _ = best_model.predict(obs, deterministic=True)
         obs, reward, terminated, truncated, _ = test_env.step(action)
-        
+
         camera.lookat[:] = test_env.data.qpos[:3]
         renderer.update_scene(test_env.data, camera=camera)
         frames.append(renderer.render())
-        
+
         if terminated or truncated:
             obs, _ = test_env.reset()
 
