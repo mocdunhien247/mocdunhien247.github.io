@@ -3,11 +3,12 @@ name: Tu Dong Ren Luyen Robot
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   train-and-render:
     runs-on: ubuntu-latest
-    env:
-      MUJOCO_GL: osmesa
 
     steps:
       - name: Tải mã nguồn về máy chủ
@@ -18,19 +19,32 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Cài đặt thư viện đồ họa và AI
+      - name: Cài đặt thư viện đồ họa không màn hình (EGL / OSMesa)
         run: |
           sudo apt-get update
-          sudo apt-get install -y libosmesa6-dev libgl1 libglfw3
-          pip install -r requirements.txt
+          sudo apt-get install -y libgl1-mesa-glx libegl1-mesa libgles2-mesa libosmesa6-dev patchelf
+
+      - name: Cài đặt các gói thư viện Python
+        run: |
+          pip install --upgrade pip
+          pip install gymnasium mujoco numpy imageio imageio-ffmpeg stable-baselines3 torch
 
       - name: Chạy huấn luyện và quay video
-        run: python train_robot.py
+        run: |
+          python train_robot.py
 
-      - name: Đóng gói video và bộ não AI để tải về
+      - name: Lưu trữ kết quả vào Artifacts (tùy chọn tải về)
         uses: actions/upload-artifact@v4
         with:
-          name: ket-qua-robot
+          name: robot-walk-result
           path: |
             robot_walk.mp4
-            best_robot/best_model.zip
+            best_robot/
+
+      - name: Tự động đăng video lên trang web
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f robot_walk.mp4
+          git commit -m "Cập nhật video huấn luyện robot mới nhất" || exit 0
+          git push
