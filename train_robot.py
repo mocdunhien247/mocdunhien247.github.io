@@ -74,17 +74,17 @@ class HumanoidEvolutionEnv(gym.Env):
         self.data = mujoco.MjData(self.model)
         self.enable_push = enable_push
 
-        self.torso_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.OBJ_BODY, "torso_link")
+        self.torso_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "torso_link")
         if self.torso_id < 0:
             self.torso_id = 1
 
-        self.left_foot_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.OBJ_BODY, "left_ankle_link")
-        self.right_foot_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.OBJ_BODY, "right_ankle_link")
+        self.left_foot_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "left_ankle_link")
+        self.right_foot_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "right_ankle_link")
 
-        self.l_hip_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.OBJ_JOINT, "left_hip_pitch_joint")
-        self.r_hip_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.OBJ_JOINT, "right_hip_pitch_joint")
-        self.l_sh_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.OBJ_JOINT, "left_shoulder_pitch_joint")
-        self.r_sh_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.OBJ_JOINT, "right_shoulder_pitch_joint")
+        self.l_hip_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, "left_hip_pitch_joint")
+        self.r_hip_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, "right_hip_pitch_joint")
+        self.l_sh_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, "left_shoulder_pitch_joint")
+        self.r_sh_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, "right_shoulder_pitch_joint")
 
         self.action_space = spaces.Box(low=-1.0, high=1.0, shape=(self.model.nu,), dtype=np.float32)
         obs_dim = (self.model.nq - 2) + self.model.nv + self.model.nu + 2
