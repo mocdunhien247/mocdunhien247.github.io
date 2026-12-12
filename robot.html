@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mộc Du Nhiên | Autonomous Humanoid Evolution Lab</title>
+  <style>
+    :root { --bg: #070b14; --card: #101726; --accent: #00f5d4; --text: #e2e8f0; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    .container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { font-size: 1.4rem; margin: 0; color: var(--accent); letter-spacing: 0.5px; }
+    .badge { background: rgba(0, 245, 212, 0.15); color: var(--accent); padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; }
+    .video-box { background: var(--card); border: 1px solid #1e293b; border-radius: 16px; padding: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    video { width: 100%; border-radius: 10px; display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 20px; }
+    .stat-card { background: var(--card); border: 1px solid #1e293b; border-radius: 12px; padding: 16px; text-align: center; }
+    .stat-label { font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+    .stat-value { font-size: 1.6rem; font-weight: 700; color: #fff; margin-top: 6px; }
+    .footer { text-align: center; margin-top: 30px; font-size: 0.85rem; color: #64748b; }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 UNITREE H1 — EVOLUTION LAB</h1>
+      <span class="badge" id="gen-badge">Đang tải thế hệ...</span>
+    </header>
+
+    <div class="video-box">
+      <video controls autoplay loop muted playsinline>
+        <source src="robot_walk.mp4" type="video/mp4">
+        Trình duyệt của bạn không hỗ trợ phát video.
+      </video>
+    </div>
+
+    <div class="grid">
+      <div class="stat-card">
+        <div class="stat-label">Tổng bước huấn luyện</div>
+        <div class="stat-value" id="total-steps">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Tốc độ tối đa</div>
+        <div class="stat-value" id="max-speed">-- m/s</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Quãng đường xa nhất</div>
+        <div class="stat-value" id="max-dist">-- m</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Điểm kỷ lục AI</div>
+        <div class="stat-value" id="best-reward">--</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Cập nhật lần cuối: <span id="updated-at">--</span> • <a href="index.html">← Quay lại Mộc Du Nhiên - Trạm Tám 247</a>
+    </div>
+  </div>
+
+  <script>
+    fetch('telemetry.json?t=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('gen-badge').textContent = 'THẾ HỆ #' + data.generation;
+        document.getElementById('total-steps').textContent = data.total_steps.toLocaleString();
+        document.getElementById('max-speed').textContent = data.max_speed_ms + ' m/s';
+        document.getElementById('max-dist').textContent = data.max_distance_m + ' m';
+        document.getElementById('best-reward').textContent = data.best_reward;
+        document.getElementById('updated-at').textContent = data.updated_at;
+      })
+      .catch(() => {
+        document.getElementById('gen-badge').textContent = 'CHỜ DỮ LIỆU CHẠY LẦN ĐẦU';
+      });
+  </script>
+</body>
+</html>
